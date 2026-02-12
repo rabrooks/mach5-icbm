@@ -31,6 +31,19 @@ let warningShown = false;
 let squidGameInterval = null;
 let targetPulseInterval = null;
 
+// Order state
+const order = {
+    burger: 0,
+    fries: 0,
+    coke: 0
+};
+
+const ITEM_EMOJIS = {
+    burger: '🍔',
+    fries: '🍟',
+    coke: '🥤'
+};
+
 // DOM Elements
 const elements = {
     landingScreen: null,
@@ -40,6 +53,7 @@ const elements = {
     countdownPhase: null,
     missionStatus: null,
     velocity: null,
+    payloadContents: null,
     warningOverlay: null,
     warningText: null,
     successOverlay: null,
@@ -48,7 +62,11 @@ const elements = {
     greenLight: null,
     launchLabel: null,
     targetLabel: null,
-    confettiContainer: null
+    confettiContainer: null,
+    deliveredItems: null,
+    qtyBurger: null,
+    qtyFries: null,
+    qtyCoke: null
 };
 
 // Initialize DOM element references
@@ -60,6 +78,7 @@ function initElements() {
     elements.countdownPhase = document.getElementById('countdown-phase');
     elements.missionStatus = document.getElementById('mission-status');
     elements.velocity = document.getElementById('velocity');
+    elements.payloadContents = document.getElementById('payload-contents');
     elements.warningOverlay = document.getElementById('warning-overlay');
     elements.warningText = document.getElementById('warning-text');
     elements.successOverlay = document.getElementById('success-overlay');
@@ -69,6 +88,10 @@ function initElements() {
     elements.launchLabel = document.getElementById('launch-label');
     elements.targetLabel = document.getElementById('target-label');
     elements.confettiContainer = document.getElementById('confetti-container');
+    elements.deliveredItems = document.getElementById('delivered-items');
+    elements.qtyBurger = document.getElementById('qty-burger');
+    elements.qtyFries = document.getElementById('qty-fries');
+    elements.qtyCoke = document.getElementById('qty-coke');
 }
 
 // Initialize app on page load
@@ -82,6 +105,75 @@ function initApp() {
 function setupEventListeners() {
     elements.deployBtn.addEventListener('click', handleDeployClick);
     elements.reorderBtn.addEventListener('click', handleReorder);
+
+    // Quantity button listeners
+    document.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', handleQuantityClick);
+    });
+}
+
+// Handle quantity button clicks
+function handleQuantityClick(e) {
+    const item = e.target.dataset.item;
+    const isPlus = e.target.classList.contains('plus');
+
+    if (isPlus) {
+        order[item]++;
+    } else if (order[item] > 0) {
+        order[item]--;
+    }
+
+    updateQuantityDisplay();
+    updateDeployButtonState();
+}
+
+// Update quantity displays
+function updateQuantityDisplay() {
+    elements.qtyBurger.textContent = order.burger;
+    elements.qtyFries.textContent = order.fries;
+    elements.qtyCoke.textContent = order.coke;
+}
+
+// Update deploy button state based on order
+function updateDeployButtonState() {
+    const hasItems = order.burger > 0 || order.fries > 0 || order.coke > 0;
+    elements.deployBtn.disabled = !hasItems;
+}
+
+// Get order summary string
+function getOrderSummary() {
+    const parts = [];
+    if (order.burger > 0) parts.push(`${order.burger}${ITEM_EMOJIS.burger}`);
+    if (order.fries > 0) parts.push(`${order.fries}${ITEM_EMOJIS.fries}`);
+    if (order.coke > 0) parts.push(`${order.coke}${ITEM_EMOJIS.coke}`);
+    return parts.join(' ');
+}
+
+// Render delivered items in success screen
+function renderDeliveredItems() {
+    elements.deliveredItems.innerHTML = '';
+
+    if (order.burger > 0) {
+        elements.deliveredItems.innerHTML += `
+            <div class="delivered-item">
+                <span class="emoji">${ITEM_EMOJIS.burger}</span>
+                <span class="count">x${order.burger}</span>
+            </div>`;
+    }
+    if (order.fries > 0) {
+        elements.deliveredItems.innerHTML += `
+            <div class="delivered-item">
+                <span class="emoji">${ITEM_EMOJIS.fries}</span>
+                <span class="count">x${order.fries}</span>
+            </div>`;
+    }
+    if (order.coke > 0) {
+        elements.deliveredItems.innerHTML += `
+            <div class="delivered-item">
+                <span class="emoji">${ITEM_EMOJIS.coke}</span>
+                <span class="count">x${order.coke}</span>
+            </div>`;
+    }
 }
 
 // Handle deploy button click
@@ -115,6 +207,9 @@ function handleDeployClick() {
 
 // Start the delivery mission
 function startMission() {
+    // Update payload contents in HUD
+    elements.payloadContents.textContent = getOrderSummary();
+
     // Transition to map screen
     elements.landingScreen.classList.remove('active');
     setTimeout(() => {
@@ -458,6 +553,7 @@ function completeMission() {
 
 // Show success overlay
 function showSuccess() {
+    renderDeliveredItems();
     elements.successOverlay.classList.add('active');
     createConfetti();
 }
@@ -509,8 +605,14 @@ function handleReorder() {
     pathPoints = [];
     warningShown = false;
 
-    // Reset button
-    elements.deployBtn.disabled = false;
+    // Reset order
+    order.burger = 0;
+    order.fries = 0;
+    order.coke = 0;
+    updateQuantityDisplay();
+
+    // Reset button (disabled until items added)
+    elements.deployBtn.disabled = true;
     elements.deployBtn.querySelector('.btn-text').textContent = 'ORDER / DEPLOY MEAL';
 
     // Hide location labels

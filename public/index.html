@@ -20,7 +20,42 @@
                 <p class="subtitle">Immediate Consumption Business Model</p>
                 <p class="tagline">"Delivering Flavor at Terminal Velocity"</p>
             </div>
-            <button id="deploy-btn" class="deploy-button">
+
+            <!-- Menu Section -->
+            <div class="menu-section">
+                <h2 class="menu-title">SELECT PAYLOAD</h2>
+                <div class="menu-items">
+                    <div class="menu-item" data-item="burger">
+                        <span class="item-emoji">🍔</span>
+                        <span class="item-name">Burger</span>
+                        <div class="quantity-controls">
+                            <button class="qty-btn minus" data-item="burger">−</button>
+                            <span class="qty-value" id="qty-burger">0</span>
+                            <button class="qty-btn plus" data-item="burger">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-item="fries">
+                        <span class="item-emoji">🍟</span>
+                        <span class="item-name">Fries</span>
+                        <div class="quantity-controls">
+                            <button class="qty-btn minus" data-item="fries">−</button>
+                            <span class="qty-value" id="qty-fries">0</span>
+                            <button class="qty-btn plus" data-item="fries">+</button>
+                        </div>
+                    </div>
+                    <div class="menu-item" data-item="coke">
+                        <span class="item-emoji">🥤</span>
+                        <span class="item-name">Coke</span>
+                        <div class="quantity-controls">
+                            <button class="qty-btn minus" data-item="coke">−</button>
+                            <span class="qty-value" id="qty-coke">0</span>
+                            <button class="qty-btn plus" data-item="coke">+</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button id="deploy-btn" class="deploy-button" disabled>
                 <span class="btn-icon">🎯</span>
                 <span class="btn-text">ORDER / DEPLOY MEAL</span>
                 <span class="btn-subtext">Initiate Flavor Delivery Protocol</span>
@@ -43,7 +78,7 @@
             <div class="hud-stats">
                 <div class="stat-box">
                     <span class="stat-label">PAYLOAD</span>
-                    <span class="stat-value">DELICIOUS CARGO</span>
+                    <span class="stat-value" id="payload-contents">EMPTY</span>
                 </div>
                 <div class="stat-box">
                     <span class="stat-label">VELOCITY</span>
@@ -92,8 +127,8 @@
             <p class="success-subtitle">FLAVOR DELIVERED</p>
             <div class="success-details">
                 <p>Mission Status: <strong>DELICIOUS SUCCESS</strong></p>
+                <div id="delivered-items" class="delivered-items"></div>
                 <p>Thermal Integrity: <strong>PERFECTLY WARM</strong></p>
-                <p>Taste Payload: <strong>DEPLOYED</strong></p>
             </div>
             <button id="reorder-btn" class="reorder-button">
                 🚀 DEPLOY ANOTHER MEAL
