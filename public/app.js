@@ -368,27 +368,23 @@ function setupMarkers() {
 // Generate an arc path between two points
 function generateArcPath(start, end, numPoints) {
     const points = [];
-    const maxAltitude = 0.015; // Maximum "altitude" offset for the arc
+
+    // Calculate distance to scale the arc height
+    const dx = end.lng - start.lng;
+    const dy = end.lat - start.lat;
+    const distance = Math.sqrt(dx * dx + dy * dy);
+    const maxAltitude = distance * 0.3; // Arc height proportional to distance
 
     for (let i = 0; i <= numPoints; i++) {
         const t = i / numPoints;
         const lat = start.lat + (end.lat - start.lat) * t;
         const lng = start.lng + (end.lng - start.lng) * t;
 
-        // Add parabolic arc effect (simulates altitude)
-        const arcOffset = Math.sin(t * Math.PI) * maxAltitude;
+        // True parabola: peaks at t=0.5, zero at t=0 and t=1
+        const arcOffset = 4 * t * (1 - t) * maxAltitude;
 
-        // Offset perpendicular to the flight path
-        const dx = end.lng - start.lng;
-        const dy = end.lat - start.lat;
-        const len = Math.sqrt(dx * dx + dy * dy);
-        if (len > 0) {
-            const perpLat = -dx / len;
-            const perpLng = dy / len;
-            points.push([lat + perpLat * arcOffset, lng + perpLng * arcOffset]);
-        } else {
-            points.push([lat, lng]);
-        }
+        // Always arc north (up on the map) by adding to latitude
+        points.push([lat + arcOffset, lng]);
     }
 
     return points;
