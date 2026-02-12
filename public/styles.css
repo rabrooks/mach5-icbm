@@ -1,0 +1,563 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Space Mono', monospace;
+    background: #0a0a0f;
+    color: #00ff88;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Screen Management */
+.screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.screen.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Landing Screen */
+#landing-screen {
+    background: linear-gradient(135deg, #0a0a0f 0%, #1a1a2e 50%, #0a0a0f 100%);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.landing-content {
+    max-width: 600px;
+    padding: 20px;
+}
+
+.logo-container {
+    margin-bottom: 50px;
+}
+
+.logo-icon {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: #00ff88;
+    text-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88, 0 0 60px #00ff88;
+    letter-spacing: 15px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #888;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+}
+
+.tagline {
+    font-size: 14px;
+    color: #ff6b6b;
+    font-style: italic;
+    margin-bottom: 20px;
+}
+
+/* Deploy Button */
+.deploy-button {
+    background: linear-gradient(180deg, #ff4444 0%, #cc0000 100%);
+    border: 4px solid #ff6666;
+    border-radius: 20px;
+    padding: 30px 60px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 30px rgba(255, 68, 68, 0.5), inset 0 0 20px rgba(255, 255, 255, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.deploy-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 50px rgba(255, 68, 68, 0.8), inset 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+.deploy-button:active {
+    transform: scale(0.98);
+}
+
+.btn-icon {
+    font-size: 40px;
+}
+
+.btn-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 2px;
+}
+
+.btn-subtext {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    letter-spacing: 1px;
+}
+
+.disclaimer {
+    margin-top: 40px;
+    font-size: 11px;
+    color: #555;
+}
+
+/* Map Screen */
+#map-screen {
+    flex-direction: column;
+}
+
+#map {
+    width: 100%;
+    height: 100%;
+}
+
+/* HUD Overlay */
+.hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid #00ff88;
+    border-radius: 10px;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.hud-header {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hud-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    color: #00ff88;
+    letter-spacing: 2px;
+}
+
+.hud-status {
+    font-size: 12px;
+    color: #ffaa00;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.hud-stats {
+    display: flex;
+    gap: 30px;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+}
+
+.stat-label {
+    font-size: 10px;
+    color: #666;
+    letter-spacing: 1px;
+}
+
+.stat-value {
+    font-size: 14px;
+    color: #00ff88;
+}
+
+/* Countdown Container */
+.countdown-container {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid #ff4444;
+    border-radius: 15px;
+    padding: 20px 50px;
+    text-align: center;
+    z-index: 100;
+    box-shadow: 0 0 30px rgba(255, 68, 68, 0.5);
+}
+
+.countdown-label {
+    font-size: 12px;
+    color: #ff6666;
+    letter-spacing: 3px;
+    margin-bottom: 5px;
+}
+
+.countdown-timer {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 64px;
+    font-weight: 900;
+    color: #ff4444;
+    text-shadow: 0 0 20px #ff4444;
+    letter-spacing: 5px;
+}
+
+.countdown-sublabel {
+    font-size: 14px;
+    color: #ffaa00;
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* Location Labels */
+.location-label {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 8px;
+    padding: 8px 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 50;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.location-label.visible {
+    opacity: 1;
+}
+
+.location-label.launch {
+    border: 2px solid #00aaff;
+    top: 100px;
+    left: 30px;
+}
+
+.location-label.target {
+    border: 2px solid #ff4444;
+    bottom: 150px;
+    right: 30px;
+}
+
+.label-icon {
+    font-size: 20px;
+}
+
+.label-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    color: white;
+    letter-spacing: 2px;
+}
+
+/* Overlay Base Styles */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Warning Overlay */
+.warning-overlay {
+    background: rgba(20, 0, 0, 0.95);
+}
+
+.warning-content {
+    text-align: center;
+    animation: shake 0.5s ease-in-out infinite;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+
+.warning-icon {
+    font-size: 120px;
+    margin-bottom: 20px;
+}
+
+.warning-icon.pulse {
+    animation: pulse 0.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.warning-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 72px;
+    font-weight: 900;
+    color: #ff4444;
+    text-shadow: 0 0 30px #ff4444, 0 0 60px #ff4444;
+    letter-spacing: 20px;
+    margin-bottom: 20px;
+    animation: flash 0.3s infinite;
+}
+
+@keyframes flash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+.warning-subtitle {
+    font-size: 24px;
+    color: #ffaa00;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.squid-game-lights {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    margin: 40px 0;
+}
+
+.light {
+    font-size: 32px;
+    padding: 20px 40px;
+    border-radius: 10px;
+    opacity: 0.3;
+    transition: all 0.2s ease;
+}
+
+.light.red {
+    background: rgba(255, 0, 0, 0.2);
+    border: 3px solid #ff0000;
+}
+
+.light.green {
+    background: rgba(0, 255, 0, 0.2);
+    border: 3px solid #00ff00;
+}
+
+.light.active {
+    opacity: 1;
+    transform: scale(1.1);
+    box-shadow: 0 0 30px currentColor;
+}
+
+.light.red.active {
+    color: #ff0000;
+    text-shadow: 0 0 20px #ff0000;
+}
+
+.light.green.active {
+    color: #00ff00;
+    text-shadow: 0 0 20px #00ff00;
+}
+
+.warning-instruction {
+    font-size: 18px;
+    color: #888;
+    letter-spacing: 2px;
+    margin-top: 20px;
+}
+
+/* Success Overlay */
+.success-overlay {
+    background: linear-gradient(135deg, #0a2a0a 0%, #1a3a1a 50%, #0a2a0a 100%);
+}
+
+.success-content {
+    text-align: center;
+    z-index: 10;
+}
+
+.success-icon {
+    font-size: 120px;
+    margin-bottom: 20px;
+    animation: bounce 0.5s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.success-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: #00ff88;
+    text-shadow: 0 0 30px #00ff88, 0 0 60px #00ff88;
+    letter-spacing: 10px;
+    margin-bottom: 10px;
+}
+
+.success-subtitle {
+    font-size: 32px;
+    color: #88ffaa;
+    letter-spacing: 5px;
+    margin-bottom: 30px;
+}
+
+.success-details {
+    background: rgba(0, 255, 136, 0.1);
+    border: 2px solid #00ff88;
+    border-radius: 10px;
+    padding: 20px 40px;
+    margin-bottom: 30px;
+}
+
+.success-details p {
+    font-size: 16px;
+    color: #aaa;
+    margin: 10px 0;
+}
+
+.success-details strong {
+    color: #00ff88;
+}
+
+.reorder-button {
+    background: linear-gradient(180deg, #00aa66 0%, #008844 100%);
+    border: 3px solid #00ff88;
+    border-radius: 15px;
+    padding: 20px 40px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 2px;
+}
+
+.reorder-button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 255, 136, 0.5);
+}
+
+/* Confetti Container */
+.confetti-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confetti-fall linear forwards;
+}
+
+@keyframes confetti-fall {
+    0% {
+        transform: translateY(-100vh) rotate(0deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .title {
+        font-size: 48px;
+        letter-spacing: 8px;
+    }
+
+    .deploy-button {
+        padding: 20px 40px;
+    }
+
+    .btn-text {
+        font-size: 18px;
+    }
+
+    .countdown-timer {
+        font-size: 48px;
+    }
+
+    .warning-title {
+        font-size: 48px;
+        letter-spacing: 10px;
+    }
+
+    .success-title {
+        font-size: 36px;
+    }
+
+    .hud {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .hud-stats {
+        justify-content: center;
+    }
+
+    .stat-box {
+        align-items: center;
+    }
+
+    .squid-game-lights {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .light {
+        font-size: 24px;
+        padding: 15px 30px;
+    }
+}

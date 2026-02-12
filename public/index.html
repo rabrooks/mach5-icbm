@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICBM - Immediate Consumption Business Model</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Landing Screen -->
+    <div id="landing-screen" class="screen active">
+        <div class="landing-content">
+            <div class="logo-container">
+                <div class="logo-icon">🚀</div>
+                <h1 class="title">I.C.B.M.</h1>
+                <p class="subtitle">Immediate Consumption Business Model</p>
+                <p class="tagline">"Delivering Flavor at Terminal Velocity"</p>
+            </div>
+            <button id="deploy-btn" class="deploy-button">
+                <span class="btn-icon">🎯</span>
+                <span class="btn-text">ORDER / DEPLOY MEAL</span>
+                <span class="btn-subtext">Initiate Flavor Delivery Protocol</span>
+            </button>
+            <p class="disclaimer">* No actual missiles involved. We use bicycles.</p>
+        </div>
+    </div>
+
+    <!-- Map Screen -->
+    <div id="map-screen" class="screen">
+        <!-- Map Container -->
+        <div id="map"></div>
+
+        <!-- HUD Overlay -->
+        <div id="hud" class="hud">
+            <div class="hud-header">
+                <span class="hud-title">ICBM TRACKING SYSTEM</span>
+                <span class="hud-status" id="mission-status">ACQUIRING TARGET</span>
+            </div>
+            <div class="hud-stats">
+                <div class="stat-box">
+                    <span class="stat-label">PAYLOAD</span>
+                    <span class="stat-value">DELICIOUS CARGO</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">VELOCITY</span>
+                    <span class="stat-value" id="velocity">CALCULATING...</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Countdown Timer -->
+        <div id="countdown-container" class="countdown-container">
+            <div class="countdown-label">TIME TO IMPACT</div>
+            <div class="countdown-timer" id="countdown">T-00</div>
+            <div class="countdown-sublabel" id="countdown-phase">STANDBY</div>
+        </div>
+
+        <!-- Location Labels (positioned dynamically) -->
+        <div id="launch-label" class="location-label launch">
+            <span class="label-icon">🏭</span>
+            <span class="label-text">LAUNCH SITE</span>
+        </div>
+        <div id="target-label" class="location-label target">
+            <span class="label-icon">🎯</span>
+            <span class="label-text">TARGET</span>
+        </div>
+    </div>
+
+    <!-- Warning Overlay -->
+    <div id="warning-overlay" class="overlay warning-overlay">
+        <div class="warning-content">
+            <div class="warning-icon pulse">⚠️</div>
+            <h2 class="warning-title">WARNING</h2>
+            <p class="warning-subtitle" id="warning-text">DEPLOYING THERMAL INTEGRITY SHIELD</p>
+            <div class="squid-game-lights" id="squid-lights">
+                <div class="light red" id="red-light">🔴 RED LIGHT</div>
+                <div class="light green" id="green-light">🟢 GREEN LIGHT</div>
+            </div>
+            <p class="warning-instruction">PREPARE FOR FLAVOR IMPACT</p>
+        </div>
+    </div>
+
+    <!-- Success Overlay -->
+    <div id="success-overlay" class="overlay success-overlay">
+        <div class="success-content">
+            <div class="success-icon">✅</div>
+            <h2 class="success-title">IMPACT CONFIRMED</h2>
+            <p class="success-subtitle">FLAVOR DELIVERED</p>
+            <div class="success-details">
+                <p>Mission Status: <strong>DELICIOUS SUCCESS</strong></p>
+                <p>Thermal Integrity: <strong>PERFECTLY WARM</strong></p>
+                <p>Taste Payload: <strong>DEPLOYED</strong></p>
+            </div>
+            <button id="reorder-btn" class="reorder-button">
+                🚀 DEPLOY ANOTHER MEAL
+            </button>
+        </div>
+        <div id="confetti-container" class="confetti-container"></div>
+    </div>
+
+    <!-- Leaflet (free, no API key needed) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="app.js"></script>
+</body>
+</html>
