@@ -46,12 +46,12 @@ body {
 }
 
 .logo-container {
-    margin-bottom: 50px;
+    margin-bottom: 20px;
 }
 
 .logo-icon {
-    font-size: 80px;
-    margin-bottom: 20px;
+    font-size: 50px;
+    margin-bottom: 8px;
     animation: float 3s ease-in-out infinite;
 }
 
@@ -62,43 +62,43 @@ body {
 
 .title {
     font-family: 'Orbitron', sans-serif;
-    font-size: 72px;
+    font-size: 52px;
     font-weight: 900;
     color: #00ff88;
     text-shadow: 0 0 20px #00ff88, 0 0 40px #00ff88, 0 0 60px #00ff88;
-    letter-spacing: 15px;
-    margin-bottom: 10px;
+    letter-spacing: 12px;
+    margin-bottom: 6px;
 }
 
 .subtitle {
-    font-size: 18px;
+    font-size: 14px;
     color: #888;
     letter-spacing: 3px;
-    margin-bottom: 10px;
+    margin-bottom: 4px;
 }
 
 .tagline {
-    font-size: 14px;
+    font-size: 12px;
     color: #ff6b6b;
     font-style: italic;
-    margin-bottom: 20px;
+    margin-bottom: 0;
 }
 
 /* Menu Section */
 .menu-section {
     background: rgba(255, 255, 255, 0.05);
     border: 2px solid #333;
-    border-radius: 15px;
-    padding: 20px 30px;
-    margin-bottom: 30px;
+    border-radius: 12px;
+    padding: 12px 20px;
+    margin-bottom: 15px;
 }
 
 .menu-title {
     font-family: 'Orbitron', sans-serif;
-    font-size: 14px;
+    font-size: 11px;
     color: #888;
     letter-spacing: 3px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
 }
 
 .menu-items {
@@ -244,6 +244,39 @@ body {
     margin-top: 40px;
     font-size: 11px;
     color: #555;
+}
+
+/* Loyalty Stats Section */
+.loyalty-section {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #333;
+}
+
+.loyalty-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.loyalty-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: #00ff88;
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+}
+
+.loyalty-label {
+    font-size: 9px;
+    color: #666;
+    letter-spacing: 1px;
+    text-align: center;
+    max-width: 100px;
 }
 
 /* Map Screen */
@@ -698,5 +731,14 @@ body {
     .light {
         font-size: 24px;
         padding: 15px 30px;
+    }
+
+    .loyalty-section {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .loyalty-value {
+        font-size: 22px;
     }
 }

@@ -44,6 +44,13 @@ const ITEM_EMOJIS = {
     coke: '🥤'
 };
 
+// Loyalty stats (resets on refresh)
+const loyaltyStats = {
+    deployments: 0,
+    flightTimeSeconds: 0,
+    daysSinceFallout: Math.floor(Math.random() * 13) + 1 // Random 1-13
+};
+
 // DOM Elements
 const elements = {
     landingScreen: null,
@@ -66,7 +73,10 @@ const elements = {
     deliveredItems: null,
     qtyBurger: null,
     qtyFries: null,
-    qtyCoke: null
+    qtyCoke: null,
+    statDeployments: null,
+    statFlightTime: null,
+    statFallout: null
 };
 
 // Initialize DOM element references
@@ -92,12 +102,16 @@ function initElements() {
     elements.qtyBurger = document.getElementById('qty-burger');
     elements.qtyFries = document.getElementById('qty-fries');
     elements.qtyCoke = document.getElementById('qty-coke');
+    elements.statDeployments = document.getElementById('stat-deployments');
+    elements.statFlightTime = document.getElementById('stat-flight-time');
+    elements.statFallout = document.getElementById('stat-fallout');
 }
 
 // Initialize app on page load
 function initApp() {
     initElements();
     setupEventListeners();
+    updateLoyaltyDisplay();
     console.log('ICBM System Initialized - Ready for Deployment');
 }
 
@@ -147,6 +161,20 @@ function getOrderSummary() {
     if (order.fries > 0) parts.push(`${order.fries}${ITEM_EMOJIS.fries}`);
     if (order.coke > 0) parts.push(`${order.coke}${ITEM_EMOJIS.coke}`);
     return parts.join(' ');
+}
+
+// Format seconds as M:SS
+function formatFlightTime(totalSeconds) {
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return `${minutes}:${String(seconds).padStart(2, '0')}`;
+}
+
+// Update loyalty stats display
+function updateLoyaltyDisplay() {
+    elements.statDeployments.textContent = loyaltyStats.deployments;
+    elements.statFlightTime.textContent = formatFlightTime(loyaltyStats.flightTimeSeconds);
+    elements.statFallout.textContent = loyaltyStats.daysSinceFallout;
 }
 
 // Render delivered items in success screen
@@ -553,6 +581,18 @@ function completeMission() {
 
 // Show success overlay
 function showSuccess() {
+    // Update loyalty stats
+    loyaltyStats.deployments++;
+    loyaltyStats.flightTimeSeconds += Math.round(CONFIG.MISSION_DURATION_MS / 1000);
+
+    // 5% chance of a "fallout incident" resetting the counter
+    if (Math.random() < 0.05) {
+        loyaltyStats.daysSinceFallout = 0;
+    } else {
+        loyaltyStats.daysSinceFallout++;
+    }
+
+    updateLoyaltyDisplay();
     renderDeliveredItems();
     elements.successOverlay.classList.add('active');
     createConfetti();
