@@ -6,7 +6,22 @@ A comedic hackathon demo web app that parodies aerospace delivery systems. Watch
 
 *No actual missiles involved. We use bicycles.*
 
-## Quick Start
+## Live Demo
+
+**https://barnsley.vercel.app**
+
+## Features
+
+- Menu to select your payload (Burger, Fries, Coke) with quantity controls
+- Real-time geolocation (with fallback to Austin, TX)
+- Animated flight path on map
+- Moving "payload" marker along the route
+- Live countdown timer (T-XX seconds)
+- Warning overlay at T-10 with "Red Light / Green Light" effect
+- Confetti celebration on delivery
+- Fully responsive design
+
+## Local Development
 
 ```bash
 # Install dependencies
@@ -18,24 +33,23 @@ npm start
 # Open http://localhost:3000
 ```
 
-That's it. No API keys needed.
+No API keys needed.
 
-## Features
+## Deployment
 
-- Big dramatic "DEPLOY MEAL" button
-- Real-time geolocation (with fallback to Austin, TX)
-- Animated flight path on dark-themed map
-- Moving "payload" marker (burger) along the route
-- Live countdown timer (T-XX seconds)
-- Warning overlay at T-10 with "Red Light / Green Light" effect
-- Confetti celebration on delivery
-- Fully responsive design
+Hosted on Vercel:
+
+```bash
+npx vercel --yes
+```
+
+Dashboard: https://vercel.com/rabrooks-projects/barnsley/settings
 
 ## Tech Stack
 
 - Vanilla HTML/CSS/JavaScript (no frameworks)
 - Leaflet + OpenStreetMap (free, no API key)
-- CartoDB Dark Matter tiles
+- CartoDB Voyager tiles
 - Express.js (minimal server)
 
 ## Project Structure
